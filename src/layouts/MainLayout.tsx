@@ -1,25 +1,38 @@
 import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
 import { Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../constants/routes";
+import "./MainLayout.css";
 
 const MainLayout = () => {
+
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate(ROUTES.LOGIN, { replace: true });
+    };
+
     return (
-        <Box sx={{ minHeight: "100vh", backgroundColor: "#f5f5f5" }}>
+        <Box className="main-layout">
             <AppBar position="static">
                 <Toolbar>
                     <Typography
                         variant="h6"
-                        sx={{ flexGrow: 1, fontWeight: "bold" }}
+                        className="main-layout-title"
                     >
                         NovaVision
                     </Typography>
 
-                    <Button color="inherit">
+                    <Button color="inherit" onClick={handleLogout}>
                         Logout
                     </Button>
                 </Toolbar>
             </AppBar>
 
-            <Box sx={{ p: 3 }}>
+            <Box className="main-layout-content">
                 <Outlet />
             </Box>
         </Box>
