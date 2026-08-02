@@ -3,6 +3,7 @@ import { createContext, useContext, useState } from "react";
 export interface LoggedInUser {
     id: number;
     username: string;
+    fullName: string;
     role: string;
 }
 

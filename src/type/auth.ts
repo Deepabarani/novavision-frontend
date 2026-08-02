@@ -6,5 +6,6 @@ export interface LoginRequest {
 export interface LoginResponse {
     id: number;
     username: string;
+    fullName: string;
     role: string;
 }

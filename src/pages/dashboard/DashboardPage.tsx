@@ -8,7 +8,7 @@ const DashboardPage = () => {
     return (
         <>
             <Typography variant="h4">
-                Welcome {user?.username}
+                Welcome {user?.fullName}
             </Typography>
         </>
     );

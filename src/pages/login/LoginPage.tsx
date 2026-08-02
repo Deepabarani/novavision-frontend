@@ -5,18 +5,22 @@ import {
     Paper,
     TextField,
     Typography,
-    IconButton
+    IconButton, CircularProgress
 } from "@mui/material";
 import {useState} from "react";
 import {Visibility, VisibilityOff} from "@mui/icons-material";
 import {useLogin} from "../../hooks/useLogin.ts";
 import {useNavigate} from "react-router-dom";
 import {useAuth} from "../../context/AuthContext.tsx";
+import Alert from "@mui/material/Alert";
+import axios from "axios";
+import "./LoginPage.css"
 
 const LoginPage = () => {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [loginError, setLoginError] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [usernameError, setUsernameError] = useState("");
     const [passwordError, setPasswordError] = useState("");
@@ -30,6 +34,7 @@ const LoginPage = () => {
 
         setUsernameError("");
         setPasswordError("");
+        setLoginError("");
 
         let isValid = true;
 
@@ -47,34 +52,38 @@ const LoginPage = () => {
             return;
         }
 
-     loginMutation.mutate(
+        loginMutation.mutate(
             { username, password },
             {
                 onSuccess: (data) => {
                     setUser(data);
                     navigate("/dashboard");
                 },
+                onError: (error) => {
+                    console.error(error);
+                    if (axios.isAxiosError(error)) {
+
+                        if (error.response?.status === 401 || error.response?.status === 400) {
+                            setLoginError("Invalid username or password.");
+                        } else if (!error.response) {
+                            setLoginError("Unable to connect to the server.");
+                        } else {
+                            setLoginError("Something went wrong. Please try again.");
+                        }
+
+                    } else {
+                        setLoginError("Something went wrong. Please try again.");
+                    }
+                }
             }
         );
     };
 
     return (
         <Container maxWidth="sm">
-            <Box
-                sx={{
-                    minHeight: "100vh",
-                    display: "flex",
-                    alignItems: "center",
-                }}
-            >
-                <Paper
-                    elevation={4}
-                    sx={{
-                        width: "100%",
-                        p: 4,
-                        borderRadius: 3,
-                    }}
-                >
+            <Box className="login-container">
+                <Paper className="login-card" elevation={4}>
+
                     <Typography
                         variant="h4"
                         align="center"
@@ -87,7 +96,7 @@ const LoginPage = () => {
                         variant="body1"
                         align="center"
                         color="text.secondary"
-                        sx={{ mb: 4 }}
+                        className="login-subtitle"
                     >
                         Eye Hospital Management System
                     </Typography>
@@ -99,7 +108,7 @@ const LoginPage = () => {
                     >
                         <TextField
                             fullWidth
-                            label="username"
+                            label="Username"
                             margin="normal"
                             value={username}
                             onChange={(event) => {
@@ -127,10 +136,16 @@ const LoginPage = () => {
                                     endAdornment: (
                                         <InputAdornment position="end">
                                             <IconButton
-                                                onClick={() => setShowPassword(!showPassword)}
+                                                onClick={() =>
+                                                    setShowPassword(!showPassword)
+                                                }
                                                 edge="end"
                                             >
-                                                {showPassword ? <VisibilityOff /> : <Visibility />}
+                                                {showPassword ? (
+                                                    <VisibilityOff />
+                                                ) : (
+                                                    <Visibility />
+                                                )}
                                             </IconButton>
                                         </InputAdornment>
                                     ),
@@ -138,16 +153,27 @@ const LoginPage = () => {
                             }}
                         />
 
+                        {loginError && (
+                            <Alert severity="error" className="login-error">
+                                {loginError}
+                            </Alert>
+                        )}
+
                         <Button
-                            fullWidth
                             variant="contained"
                             size="large"
                             type="submit"
-                            sx={{ mt: 3 }}
+                            className="login-button"
+                            disabled={loginMutation.isPending}
                         >
-                            Login
+                            {loginMutation.isPending ? (
+                                <CircularProgress size={24} />
+                            ) : (
+                                "Login"
+                            )}
                         </Button>
                     </Box>
+
                 </Paper>
             </Box>
         </Container>

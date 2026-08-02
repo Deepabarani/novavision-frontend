@@ -2,7 +2,6 @@ import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
 import { Outlet } from "react-router-dom";
 
 const MainLayout = () => {
-    const userName = "John";
     return (
         <Box sx={{ minHeight: "100vh", backgroundColor: "#f5f5f5" }}>
             <AppBar position="static">
@@ -12,10 +11,6 @@ const MainLayout = () => {
                         sx={{ flexGrow: 1, fontWeight: "bold" }}
                     >
                         NovaVision
-                    </Typography>
-
-                    <Typography sx={{ mr: 2 }}>
-                        Welcome {userName}
                     </Typography>
 
                     <Button color="inherit">
