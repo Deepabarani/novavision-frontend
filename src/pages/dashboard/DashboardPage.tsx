@@ -1,5 +1,17 @@
+import { Typography } from "@mui/material";
+import {useAuth} from "../../context/AuthContext.tsx";
+
 const DashboardPage = () => {
-    return <h1>Dashboard Page</h1>;
+
+    const { user } = useAuth();
+
+    return (
+        <>
+            <Typography variant="h4">
+                Welcome {user?.username}
+            </Typography>
+        </>
+    );
 };
 
 export default DashboardPage;
