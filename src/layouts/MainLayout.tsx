@@ -1,9 +1,11 @@
-import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
+import { AppBar, Box, Button, Toolbar } from "@mui/material";
 import { Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../constants/routes";
 import "./MainLayout.css";
+import logo from "../assets/novavision-logo.png";
+import Sidebar from "../components/Sidebar/Sidebar.tsx";
 
 const MainLayout = () => {
 
@@ -17,14 +19,18 @@ const MainLayout = () => {
 
     return (
         <Box className="main-layout">
-            <AppBar position="static">
+            <AppBar
+                position="static"
+                className="main-layout-header"
+            >
                 <Toolbar>
-                    <Typography
-                        variant="h6"
-                        className="main-layout-title"
-                    >
-                        NovaVision
-                    </Typography>
+                    <Box className="main-layout-brand">
+                        <img
+                            src={logo}
+                            alt="NovaVision"
+                            className="main-layout-logo"
+                        />
+                    </Box>
 
                     <Button color="inherit" onClick={handleLogout}>
                         Logout
@@ -32,9 +38,16 @@ const MainLayout = () => {
                 </Toolbar>
             </AppBar>
 
-            <Box className="main-layout-content">
-                <Outlet />
+            <Box className="main-layout-body">
+
+                <Sidebar />
+
+                <Box className="main-layout-content">
+                    <Outlet />
+                </Box>
+
             </Box>
+
         </Box>
     );
 };
